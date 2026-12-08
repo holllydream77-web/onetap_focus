@@ -348,6 +348,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad'**
   String get adPlaceholder;
+
+  /// No description provided for @autoRenewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. You can manage or cancel anytime in your store account settings.'**
+  String get autoRenewNotice;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get termsOfUse;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get linkOpenFailed;
 }
 
 class _AppLocalizationsDelegate

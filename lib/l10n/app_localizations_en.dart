@@ -155,4 +155,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adPlaceholder => 'Ad';
+
+  @override
+  String get autoRenewNotice =>
+      'Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. You can manage or cancel anytime in your store account settings.';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get linkOpenFailed => 'Couldn\'t open the link.';
 }

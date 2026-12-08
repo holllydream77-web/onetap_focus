@@ -41,5 +41,9 @@
   "purchaseError": "エラーが発生しました。もう一度お試しください。",
   "notificationTitle": "集中セッション完了",
   "notificationBody": "お疲れさまでした！{minutes}分集中しました。",
-  "adPlaceholder": "広告"
+  "adPlaceholder": "広告",
+  "autoRenewNotice": "サブスクリプションは、現在の期間が終了する24時間前までに解約しない限り自動的に更新されます。ストアのアカウント設定でいつでも管理・解約できます。",
+  "privacyPolicy": "プライバシーポリシー",
+  "termsOfUse": "利用規約",
+  "linkOpenFailed": "リンクを開けませんでした。"
 }

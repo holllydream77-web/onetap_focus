@@ -50,8 +50,10 @@ class AdConfig {
 class RevenueCatConfig {
   RevenueCatConfig._();
 
-  static const String androidApiKey = 'TODO_REVENUECAT_ANDROID_API_KEY';
-  static const String iosApiKey = 'TODO_REVENUECAT_IOS_API_KEY';
+  // TODO(revenuecat): paste your public SDK keys. Empty = RevenueCat is not
+  // configured and the app stays Free (no crash).
+  static const String androidApiKey = '';
+  static const String iosApiKey = '';
 
   static const String entitlementId = 'pro';
   static const String monthlyProductId = 'onetap_focus_pro_monthly';
@@ -63,7 +65,17 @@ class RevenueCatConfig {
 
   static String get apiKey => Platform.isIOS ? iosApiKey : androidApiKey;
 
-  static bool get isConfigured => !apiKey.startsWith('TODO');
+  static bool get isConfigured => apiKey.trim().isNotEmpty;
+}
+
+/// Legal links shown on the paywall (required by store review).
+///
+/// TODO(legal): replace the placeholder URLs with your real pages.
+class LegalLinks {
+  LegalLinks._();
+
+  static const String privacyPolicyUrl = 'https://example.com/onetap-focus/privacy';
+  static const String termsOfUseUrl = 'https://example.com/onetap-focus/terms';
 }
 
 /// Background audio (media notification) configuration.

@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../config/constants.dart';
 import '../l10n/app_localizations.dart';
@@ -39,6 +41,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _openUrl(String url) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).linkOpenFailed)),
+      );
+    }
   }
 
   @override
@@ -132,6 +151,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: Text(l10n.restorePurchases),
                   ),
                 ),
+                const SizedBox(height: 16),
+                // Auto-renewal notice (required by store review).
+                Text(
+                  l10n.autoRenewNotice,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () => _openUrl(LegalLinks.privacyPolicyUrl),
+                      child: Text(l10n.privacyPolicy),
+                    ),
+                    TextButton(
+                      onPressed: () => _openUrl(LegalLinks.termsOfUseUrl),
+                      child: Text(l10n.termsOfUse),
+                    ),
+                  ],
+                ),
+                // Debug builds only: lets you test Pro behaviour without keys.
+                // Overrides Pro in memory only (not persisted, resets on restart).
+                if (kDebugMode) ...[
+                  const Divider(height: 32),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('[DEBUG] Pro 상태 전환'),
+                    value: purchases.isPro,
+                    onChanged: purchases.debugSetPro,
+                  ),
+                ],
               ],
             );
           },

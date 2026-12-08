@@ -154,4 +154,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get adPlaceholder => '광고';
+
+  @override
+  String get autoRenewNotice =>
+      '구독은 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신돼요. 스토어 계정 설정에서 언제든 관리하거나 해지할 수 있어요.';
+
+  @override
+  String get privacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get termsOfUse => '이용약관';
+
+  @override
+  String get linkOpenFailed => '링크를 열 수 없어요.';
 }

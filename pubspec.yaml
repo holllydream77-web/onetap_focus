@@ -43,6 +43,8 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   google_mobile_ads: ^9.2.0
   just_audio_background: ^0.0.1-beta.17
+  purchases_flutter: ^12.1.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

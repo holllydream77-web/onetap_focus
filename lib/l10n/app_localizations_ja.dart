@@ -154,4 +154,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get adPlaceholder => '広告';
+
+  @override
+  String get autoRenewNotice =>
+      'サブスクリプションは、現在の期間が終了する24時間前までに解約しない限り自動的に更新されます。ストアのアカウント設定でいつでも管理・解約できます。';
+
+  @override
+  String get privacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get termsOfUse => '利用規約';
+
+  @override
+  String get linkOpenFailed => 'リンクを開けませんでした。';
 }

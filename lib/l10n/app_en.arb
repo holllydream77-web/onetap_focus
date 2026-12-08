@@ -48,5 +48,9 @@
   "notificationTitle": "Focus session complete",
   "notificationBody": "Great job! You focused for {minutes} minutes.",
   "@notificationBody": { "placeholders": { "minutes": { "type": "int" } } },
-  "adPlaceholder": "Ad"
+  "adPlaceholder": "Ad",
+  "autoRenewNotice": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. You can manage or cancel anytime in your store account settings.",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfUse": "Terms of Use",
+  "linkOpenFailed": "Couldn't open the link."
 }
