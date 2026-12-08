@@ -5,11 +5,10 @@
 /// put the new file in assets/sounds/ and change that one `ext:` value below
 /// (or drop it to use [SoundConfig.defaultExtension]).
 ///
-/// brown_noise.wav / rain.wav are generated placeholders
-/// (tools/gen_brown_noise.py, tools/gen_rain.py).
-/// TODO(audio): add the remaining files (fireplace, cafe, waves, forest,
-/// pink_noise, white_noise) to assets/sounds/. Missing files are handled
-/// gracefully by AudioService.
+/// All 8 sounds are generated .wav files (tools/gen_*.py). brown/pink/white
+/// noise are final; TODO(audio): replace the placeholders rain, fireplace,
+/// cafe, waves and forest with real CC0 recordings (e.g. .mp3 -> set ext).
+/// Missing files are handled gracefully by AudioService.
 class SoundConfig {
   SoundConfig._();
 
@@ -22,12 +21,12 @@ class SoundConfig {
 enum FocusSound {
   brownNoise('brown_noise', ext: 'wav', isPremium: false),
   rain('rain', ext: 'wav', isPremium: false),
-  fireplace('fireplace', isPremium: true),
-  cafe('cafe', isPremium: true),
-  waves('waves', isPremium: true),
-  forest('forest', isPremium: true),
-  pinkNoise('pink_noise', isPremium: true),
-  whiteNoise('white_noise', isPremium: true);
+  fireplace('fireplace', ext: 'wav', isPremium: true),
+  cafe('cafe', ext: 'wav', isPremium: true),
+  waves('waves', ext: 'wav', isPremium: true),
+  forest('forest', ext: 'wav', isPremium: true),
+  pinkNoise('pink_noise', ext: 'wav', isPremium: true),
+  whiteNoise('white_noise', ext: 'wav', isPremium: true);
 
   const FocusSound(
     this.id, {
