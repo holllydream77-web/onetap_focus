@@ -13,17 +13,40 @@ class NotificationService {
     try {
       const settings = InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(),
+        // Do not ask for permission during app init (would delay the first frame).
+        // Asked later on the first Start tap via requestPermissionIfNeeded().
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
       );
       await _plugin.initialize(settings: settings);
+      _ready = true;
+    } catch (e) {
+      debugPrint('NotificationService: init failed: $e');
+    }
+  }
+
+  bool _permissionRequested = false;
+
+  /// Asks for notification permission once (at most). Call without awaiting it.
+  Future<void> requestPermissionIfNeeded() async {
+    if (_permissionRequested) return;
+    _permissionRequested = true;
+    try {
       await _plugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.requestNotificationsPermission();
-      _ready = true;
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >()
+          ?.requestPermissions(alert: true, badge: true, sound: true);
     } catch (e) {
-      debugPrint('NotificationService: init failed: $e');
+      debugPrint('NotificationService: permission request failed: $e');
     }
   }
 

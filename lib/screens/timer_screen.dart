@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../config/constants.dart';
@@ -79,6 +81,16 @@ class _TimerScreenState extends State<TimerScreen> {
     ).push(MaterialPageRoute<void>(builder: (_) => const StatsScreen()));
   }
 
+  void _onStartPause() {
+    final timer = _timer!;
+    // Ask for notification permission on the first Start tap, without
+    // blocking the timer on the user's answer.
+    if (!timer.isRunning) {
+      unawaited(_services.notifications.requestPermissionIfNeeded());
+    }
+    timer.toggle();
+  }
+
   @override
   void dispose() {
     _timer?.dispose();
@@ -127,7 +139,7 @@ class _TimerScreenState extends State<TimerScreen> {
                       for (final m in AppConstants.presetMinutes)
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
                             child: _PresetButton(
                               label: l10n.minutesShort(m),
                               selected: timer.minutes == m,
@@ -158,7 +170,7 @@ class _TimerScreenState extends State<TimerScreen> {
                             width: 200,
                             height: 64,
                             child: FilledButton.icon(
-                              onPressed: timer.toggle,
+                              onPressed: _onStartPause,
                               icon: Icon(
                                 timer.isRunning
                                     ? Icons.pause_rounded
@@ -222,8 +234,16 @@ class _PresetButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Keep "15 min" etc. on one line even on narrow screens / large fonts.
+    const style = ButtonStyle(
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
+    );
+    final text = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(label, maxLines: 1, softWrap: false),
+    );
     return selected
-        ? FilledButton.tonal(onPressed: onTap, child: Text(label))
-        : OutlinedButton(onPressed: onTap, child: Text(label));
+        ? FilledButton.tonal(onPressed: onTap, style: style, child: text)
+        : OutlinedButton(onPressed: onTap, style: style, child: text);
   }
 }
