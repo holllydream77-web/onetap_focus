@@ -23,9 +23,21 @@ class TimerScreen extends StatefulWidget {
   State<TimerScreen> createState() => _TimerScreenState();
 }
 
-class _TimerScreenState extends State<TimerScreen> {
+class _TimerScreenState extends State<TimerScreen>
+    with WidgetsBindingObserver {
   TimerController? _timer;
   late AppServices _services;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _timer?.refresh();
+  }
 
   @override
   void didChangeDependencies() {
@@ -93,6 +105,7 @@ class _TimerScreenState extends State<TimerScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.dispose();
     super.dispose();
   }

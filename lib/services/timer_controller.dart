@@ -85,7 +85,13 @@ class TimerController extends ChangeNotifier {
 
   void reset() => selectPreset(_minutes);
 
-  void _tick(Timer _) {
+  void _tick(Timer _) => refresh();
+
+  /// Recomputes the remaining time from the stored end time. Called on every
+  /// tick and when the app returns to the foreground, so the countdown stays
+  /// correct even if timers were throttled while in the background.
+  void refresh() {
+    if (!isRunning || _endAt == null) return;
     final left = _endAt!.difference(DateTime.now());
     if (left <= Duration.zero) {
       _complete();

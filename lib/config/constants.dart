@@ -66,6 +66,15 @@ class RevenueCatConfig {
   static bool get isConfigured => !apiKey.startsWith('TODO');
 }
 
+/// Background audio (media notification) configuration.
+class AudioConfig {
+  AudioConfig._();
+
+  static const String notificationChannelId =
+      'com.onetapfocus.onetap_focus.audio';
+  static const String notificationChannelName = 'Focus sound';
+}
+
 /// Local notification configuration.
 class NotificationConfig {
   NotificationConfig._();
