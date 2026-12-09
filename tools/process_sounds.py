@@ -8,16 +8,20 @@ LOOP = 28.0          # final loop length (s)
 FADE = 2.0           # crossfade (s)
 TARGET_LUFS = -21.3  # brown_noise.wav is -24.3 LUFS mono = -21.3 LUFS when played dual-mono
 TP_LIMIT = -1.5      # dBTP ceiling
-JOBS = {  # name: (source, start seconds)
-    'rain':      ('raw/fs_725603.mp3', 151.0),
-    'fireplace': ('raw/fs_444127.mp3', 76.0),
-    'cafe':      ('raw/cafe_commons.ogg', 1043.0),
-    'waves':     ('raw/fs_463250.mp3', 153.0),
-    'forest':    ('raw/fs_665156.mp3', 451.0),
+# name: (source file, excerpt start in s, loudness offset in LU vs TARGET_LUFS, lowpass Hz or None)
+# Source files are the Freesound/Commons downloads listed in tools/sound_licenses.txt,
+# kept in a raw/ folder next to this script (named fs_<freesound id>.mp3).
+JOBS = {
+    'rain':      ('raw/fs_725603.mp3', 151.0, 0.0, None),
+    'fireplace': ('raw/fs_444127.mp3', 76.0, 0.0, None),
+    'cafe':      ('raw/fs_233285.mp3', 100.0, 0.0, 8000),   # v2: calm murmur, gentle lowpass tames residual clinks
+    'waves':     ('raw/fs_463250.mp3', 153.0, 0.0, None),
+    'forest':    ('raw/fs_544889.mp3', 58.0, -2.5, None),   # v3: wind/leaves + soft small-bird song, no crows; 2.5 LU quieter
 }
-def load(f, start, dur):
+def load(f, start, dur, lowpass=None):
+    af = 'aresample=resampler=soxr:precision=28' + (f',lowpass=f={lowpass}:p=2' if lowpass else '')
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-t', str(dur), '-i', f,
-                          '-af', 'aresample=resampler=soxr:precision=28', '-ac', '2', '-ar', str(SR),
+                          '-af', af, '-ac', '2', '-ar', str(SR),
                           '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 def true_peak_db(x):
@@ -54,19 +58,22 @@ def encode(y, out):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-c:a', 'libmp3lame', '-b:a', '128k',
                     '-abr', '0', '-ar', str(SR), '-ac', '2', '-write_xing', '1', '-id3v2_version', '0',
                     '-map_metadata', '-1', out], check=True)
-def main(outdir):
+def main(outdir, only=None):
     os.makedirs(outdir, exist_ok=True)
     meter = pyln.Meter(SR)
-    for name, (src, start) in JOBS.items():
-        x = load(src, start, LOOP + FADE + 0.5)
+    for name, (src, start, offset_lu, lp) in JOBS.items():
+        if only and name not in only:
+            continue
+        x = load(src, start, LOOP + FADE + 0.5, lp)
         y = make_loop(x)
-        g = TARGET_LUFS - meter.integrated_loudness(y)
+        target = TARGET_LUFS + offset_lu
+        g = target - meter.integrated_loudness(y)
         y = y * 10 ** (g / 20)
         tp = true_peak_db(y)
         limited = tp > TP_LIMIT
         if limited:
             y = limit_loop_safe(y, TP_LIMIT - 0.3)
-            y = y * 10 ** ((TARGET_LUFS - meter.integrated_loudness(y)) / 20)
+            y = y * 10 ** ((target - meter.integrated_loudness(y)) / 20)
             if true_peak_db(y) > TP_LIMIT:
                 y = limit_loop_safe(y, TP_LIMIT - 0.3)
         out = os.path.join(outdir, name + '.mp3')
@@ -74,4 +81,5 @@ def main(outdir):
         print(f'{name}: start={start}s gain={g:+.1f}dB truepeak_before_limit={tp:.1f}dBTP limited={limited} '
               f'final_LUFS(master)={meter.integrated_loudness(y):.1f} TP={true_peak_db(y):.1f}')
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'out')
+    # usage: python process_sounds.py [outdir] [name ...]   (no names = all five)
+    main(sys.argv[1] if len(sys.argv) > 1 else 'out', sys.argv[2:] or None)

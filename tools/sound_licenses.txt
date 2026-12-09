@@ -13,7 +13,7 @@ Common processing (all 5 files):
     of the tail into the head -> 28.000 s seamless loop.
   - Loudness matched to brown_noise.wav: brown_noise.wav = -24.3 LUFS mono,
     i.e. -21.3 LUFS when played dual-mono, so each file is normalised to
-    -21.3 LUFS (stereo); true peak kept <= -1.5 dBTP (loop-safe look-ahead
+    -21.3 LUFS (stereo; forest.mp3 deliberately 2.5 LU lower); true peak kept <= -1.5 dBTP (loop-safe look-ahead
     limiter only where needed).
   - Encoded with LAME (ffmpeg libmp3lame) 128 kbps CBR, 44.1 kHz stereo,
     Xing/LAME info header (encoder delay/padding for gapless playback),
@@ -42,16 +42,20 @@ assets/sounds/fireplace.mp3
   Processing:  excerpt 76.0-106.0 s; gain +8.3 dB; crackle peaks limited
                to keep true peak <= -1.5 dBTP.
 
-assets/sounds/cafe.mp3
-  Title:       Cafe ambiance
-  Page:        https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg
-  File used:   https://upload.wikimedia.org/wikipedia/commons/5/54/Cafe_ambiance.ogg
-               (original upload, Ogg Vorbis 44.1 kHz stereo, 20 min)
-  Author:      Marble Toast (Wikimedia Commons, own work, uploaded 2024-07-07)
-  License:     CC0 1.0 ({{self|cc-zero}}) - verified on page 2026-12-09
-  Processing:  excerpt 1043.0-1073.0 s; gain -4.9 dB; no limiting.
-               Speech check: automatic speech recognition over the whole
-               20 min found no intelligible speech (crowd murmur only).
+assets/sounds/cafe.mp3   (v2, 2026-12-09 - replaces the first Commons "Cafe ambiance" pick)
+  Title:       Ambience Coffee Shop 5 .wav
+  Page:        https://freesound.org/people/JarredGibb/sounds/233285/
+  File used:   https://cdn.freesound.org/previews/233/233285_4056007-hq.mp3
+               (Freesound public HQ preview, ~180 kbps VBR MP3;
+               original is 48 kHz/24-bit stereo WAV, 3:00, uploaded 2014-04-12)
+  Author:      Jarred Gibb (Freesound user JarredGibb)
+  License:     Creative Commons 0 - verified on page 2026-12-09
+  Processing:  excerpt 100.0-130.0 s (steadiest low-transient window: 1-s level
+               range 4.4 dB, 7 HF onsets in 30 s vs 18 in the previous pick);
+               2nd-order lowpass at 8 kHz to soften residual cup/dish clicks;
+               gain +2.9 dB; no limiting. Soft indistinct crowd murmur, no music.
+               Speech check: ASR (Whisper small, auto/en/ar) found no
+               intelligible words (only a low-confidence hallucination).
 
 assets/sounds/waves.mp3
   Title:       Beach Waves 04.wav
@@ -63,16 +67,24 @@ assets/sounds/waves.mp3
   License:     Creative Commons 0 - verified on page 2026-12-09
   Processing:  excerpt 153.0-183.0 s; gain +7.0 dB; no limiting.
 
-assets/sounds/forest.mp3
-  Title:       Woods ambience in Missouri, some birds singing and soft breeze.
-  Page:        https://freesound.org/people/felix.blume/sounds/665156/
-  File used:   https://cdn.freesound.org/previews/665/665156_1661766-hq.mp3
-               (Freesound public HQ preview, ~184 kbps VBR MP3;
-               original is 96 kHz/24-bit WAV, Schoeps MS, May 2013)
-  Author:      Felix Blume (felix.blume, Freesound)
+assets/sounds/forest.mp3   (v3, 2026-12-09 - replaces the v2 Hexham "trees rustling" pick and the
+                           original Missouri pick; bird song is welcome, but no crows)
+  Title:       Forest wind and birds
+  Page:        https://freesound.org/people/Dr.%20Macak/sounds/544889/
+  File used:   https://cdn.freesound.org/previews/544/544889_1848520-hq.mp3
+               (Freesound public HQ preview, ~180 kbps VBR MP3;
+               original is 48 kHz/24-bit stereo WAV, 3:16, uploaded 2020-11-16)
+  Author:      Dr. Macak (Freesound)
   License:     Creative Commons 0 - verified on page 2026-12-09
-  Processing:  excerpt 451.0-481.0 s; gain +16.3 dB (quiet original);
-               no limiting.
+               (page shows "Creative Commons 0" and links to
+               creativecommons.org/publicdomain/zero/1.0; no CC-BY license)
+  Processing:  excerpt 58.0-88.0 s (crow-call detector found 0 crow-like
+               harmonic bursts in 0.5-3 kHz over the whole 3:16 recording;
+               this window also has no low-band bursts and the steadiest
+               level, 1-s range 1.7 dB); wind and leaves with soft, distant
+               small-bird calls; loudness set 2.5 LU BELOW the common target
+               (-23.8 LUFS master, about -24.2 LUFS measured on the mp3);
+               gain +26.1 dB (quiet source); no limiting.
 
 ---------------------------------------------------------------------
 Generated sounds (no third-party material):
