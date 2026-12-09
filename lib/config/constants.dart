@@ -70,12 +70,11 @@ class RevenueCatConfig {
 
 /// Legal links shown on the paywall (required by store review).
 ///
-/// TODO(legal): replace the placeholder URLs with your real pages.
 class LegalLinks {
   LegalLinks._();
 
-  static const String privacyPolicyUrl = 'https://example.com/onetap-focus/privacy';
-  static const String termsOfUseUrl = 'https://example.com/onetap-focus/terms';
+  static const String privacyPolicyUrl = 'https://holllydream77-web.github.io/onetap_focus/privacy.html';
+  static const String termsOfUseUrl = 'https://holllydream77-web.github.io/onetap_focus/terms.html';
 }
 
 /// Background audio (media notification) configuration.
